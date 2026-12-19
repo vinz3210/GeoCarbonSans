@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#d4fc4b">
+  <title data-de="GeoCarbon Sans — Variable Schrift für Web und Desktop">GeoCarbon Sans — Variable type for web and desktop</title>
+  <meta name="description" content="Try GeoCarbon Sans, explore the curves behind the letters and download all 14 styles of this open-source type family in TTF and WOFF2." data-de-content="GeoCarbon Sans ausprobieren, die Kurven der Buchstaben erkunden und die offene Schriftfamilie mit 14 Schnitten als TTF und WOFF2 herunterladen.">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="variable.css">
+  <link rel="stylesheet" href="site.css">
+  <script defer src="assets/kurven.js"></script>
+  <script defer src="assets/zeichen.js"></script>
+  <script defer src="site.js"></script>
+</head>
+<body id="oben">
+<svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+  <symbol id="edit" viewBox="0 0 24 24"><path d="M4 15 16 3l5 5L9 20l-6 1zm9-9 5 5"/></symbol>
+  <symbol id="reset" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.6 8.6 0 1 1 1 7"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+</svg>
+<header class="mast">
+  <a class="brand" href="#oben"><img src="assets/mark.svg" alt="" width="40" height="40">GeoCarbon Sans</a>
+  <nav id="nav" aria-label="Sections" data-de-aria-label="Abschnitte">
+    <a href="#probe" data-de="Schriftprobe">Type tester</a><a href="#entstehung" data-de="Entstehung">Story</a><a href="#schnitte" data-de="Schnitte">Styles</a><a href="#zeichen" data-de="Zeichen">Characters</a><a href="#lizenz" data-de="Lizenz">License</a>
+  </nav>
+  <div class="actions">
+    <div class="languages" role="group" aria-label="Language" data-de-aria-label="Sprache">
+      <button lang="en" aria-label="English" data-locale="en" aria-pressed="true">EN</button>
+      <span aria-hidden="true">/</span>
+      <button lang="de" aria-label="Deutsch" data-locale="de" aria-pressed="false">DE</button>
+    </div>
+    <a href="#download" class="pill get" aria-label="Download" data-download>Download <svg><use href="#down"/></svg></a>
+  </div>
+  <button class="menu" id="menubtn" aria-controls="nav" aria-expanded="false" aria-label="Open menu" data-de-aria-label="Menü öffnen"><i></i><i></i></button>
+</header>
+<main>
+<section id="probe" aria-label="Interactive type tester" data-de-aria-label="Interaktive Schriftprobe">
+  <div class="map" id="map" data-color="lime">
+    <div class="meta mono"><span><i class="target"></i> Variable Sans Serif</span><span>Version 1.0</span></div>
+    <div class="stage" id="stage">
+      <h1 id="tester" data-empty="Your text" data-de-empty="Dein Text" dir="auto" contenteditable="plaintext-only" role="textbox" aria-label="Edit type sample" aria-multiline="true" spellcheck="false" autocapitalize="off" data-de-aria-label="Schriftprobe bearbeiten">GeoCarbon Sans</h1>
+    </div>
+    <div class="samplebar">
+      <div class="arrows">
+        <button id="prev" class="circle" aria-label="Previous sample" data-de-aria-label="Vorige Textprobe"><svg class="back"><use href="#arrow"/></svg></button>
+        <button id="next" class="circle" aria-label="Next sample" data-de-aria-label="Nächste Textprobe"><svg><use href="#arrow"/></svg></button>
+        <span class="mono" id="count" aria-live="polite">01 / 06</span>
+      </div>
+      <button id="write"><svg><use href="#edit"/></svg><span data-de="Text bearbeiten">Edit text</span></button>
+      <div class="colors" role="group" aria-label="Sample background" data-de-aria-label="Farbe der Schriftprobe">
+        <button aria-pressed="true" aria-label="Lime" data-bg="lime" data-de-aria-label="Limette"></button>
+        <button aria-pressed="false" aria-label="Lavender" data-bg="lilac" data-de-aria-label="Lavendel"></button>
+        <button aria-pressed="false" aria-label="Paper" data-bg="paper" data-de-aria-label="Papier"></button>
+        <button aria-pressed="false" aria-label="Black" data-bg="ink" data-de-aria-label="Schwarz"></button>
+      </div>
+    </div>
+  </div>
+  <div class="controls">
+    <label data-de="Gewicht">Weight <output for="weight" id="weightOut">900 Black</output><input type="range" min="300" max="900" value="900" step="1" id="weight"></label>
+    <label data-de="Größe">Size <output for="size" id="sizeOut"></output><input type="range" min="16" max="300" value="148" id="size"></label>
+    <label data-de="Laufweite">Tracking <output for="space" id="spaceOut">0 em</output><input type="range" min="-8" max="20" value="0" step="1" id="space"></label>
+    <label class="switch" data-de="Kursiv">Italic <input type="checkbox" role="switch" id="italic" checked></label>
+    <button class="circle" id="resetBtn" aria-label="Reset type tester" title="Reset" data-de-title="Zurücksetzen" data-de-aria-label="Schriftprobe zurücksetzen"><svg><use href="#reset"/></svg></button>
+  </div>
+</section>
+<section class="story block" id="entstehung">
+  <div class="about">
+    <p class="kicker mono" data-de="Entstehung">Story</p>
+    <h2><span data-de="Von der Karte">From maps</span><br><span data-de="zur Schrift.">to type.</span></h2>
+    <p data-de="GeoCarbon Sans begann mit einer einfachen Idee. Wir wollten eine Open-Source-Schrift für alle, die Geografiespiele lieben.">GeoCarbon Sans started with a simple idea. We wanted an open-source typeface for the geography gaming community.</p>
+    <p data-de="Uns gefiel die charakteristische Typografie von GeoGuessr. Die runden Ecken, die fetten Schnitte und besonders die kräftige Kursive. Wir wollten eine ähnlich aussehende Schrift, die alle frei nutzen, verändern und weitergeben können.">We liked the distinctive typography of GeoGuessr. The rounded corners, the heavy weights and especially the bold italics. We wanted something with a similar appearance that anyone could freely use, modify and share.</p>
+    <p data-de="Unser Ausgangspunkt war Rubik, eine offen lizenzierte geometrische Sans Serif. In unzähligen Durchgängen haben wir Buchstaben verfeinert, Proportionen angepasst und mit Rundungen experimentiert.">Starting with Rubik, an open-source geometric sans serif, we spent countless iterations refining individual letterforms, adjusting proportions and experimenting with curves.</p>
+    <p data-de="Aus einer Schrift für unsere eigenen Projekte wurde mit der Zeit eine vollständige variable Schriftfamilie mit sieben Strichstärken, passenden Kursiven und 893 Unicode-Zeichen.">What started as a font for our own projects eventually grew into a complete variable typeface family with seven weights, matching italics and support for 893 Unicode characters.</p>
+    <p data-de="Da wir von Anfang an eine offene Schrift wollten, war es für uns nur logisch, sie mit allen zu teilen.">And since we wanted an open font in the first place, it only made sense to share it with everyone.</p>
+  </div>
+  <figure class="drawing">
+    <div class="blueprint">
+      <div class="bluehead mono"><span id="curveCode">U+0064</span><button id="points" aria-pressed="true" data-de="Kurvenpunkte">Control points</button></div>
+      <svg id="outline" aria-label="Letterform construction" role="img"></svg>
+      <div class="bluefoot"><div id="letters" class="tabs" aria-label="Choose a character" role="group" data-de-aria-label="Zeichen auswählen"></div><button id="old" aria-pressed="false" data-de="Früher Entwurf">Early draft</button></div>
+    </div>
+    <figcaption id="detail" aria-live="polite"></figcaption>
+  </figure>
+</section>
+<section class="process block" aria-labelledby="how">
+  <p class="kicker mono" data-de="Hinter den Kulissen">Behind the scenes</p>
+  <h2 id="how" data-de="Wie die Buchstaben Gestalt annahmen.">How the letters took shape.</h2>
+  <div class="steps">
+    <article>
+      <span class="mono" data-de="01 / Die Grundlage">01 / The foundation</span>
+      <h3 data-de="Am Anfang war Rubik">Starting with Rubik</h3>
+      <p data-de="Wir haben Rubik wegen der geometrischen Formen, der leicht abgerundeten Ecken und der großen Auswahl an Strichstärken als Ausgangspunkt gewählt.">We chose Rubik as our starting point because of its geometric shapes, slightly rounded corners and wide range of weights.</p>
+      <p data-de="Die offene Lizenz gab uns außerdem die Freiheit, die Schrift zu verändern und unsere Arbeit mit anderen zu teilen.">Its open license also gave us the freedom to modify the typeface and share our work with others.</p>
+    </article>
+    <article>
+      <span class="mono" data-de="02 / Die Zeichnung">02 / The drawing</span>
+      <h3 data-de="Die richtige Rundung">Getting the curves right</h3>
+      <p data-de="Mit Python und FontTools haben wir Proportionen angepasst, Buchstaben schmaler gemacht, Kurven verändert und einzelne Zeichen neu gezeichnet.">Using Python and FontTools, we adjusted proportions, narrowed letterforms, reshaped curves and redrew individual characters.</p>
+      <p data-de="Manche Buchstaben brauchten nur kleine Anpassungen, andere haben wir mehrmals komplett neu gezeichnet. Besonders wichtig waren uns die Rundungen an den Ecken, die Strichenden und die Übergänge zwischen den einzelnen Teilen eines Buchstabens.">Some letters required only minor adjustments, while others went through several complete redesigns. Particular attention went into rounded corners, stroke endings and the transitions between different parts of a letter.</p>
+    </article>
+    <article>
+      <span class="mono" data-de="03 / Die Technik">03 / The technology</span>
+      <h3 data-de="Alles dazwischen">Everything in between</h3>
+      <p data-de="GeoCarbon Sans gibt es in sieben Strichstärken von Light bis Black, jeweils mit passender Kursive.">GeoCarbon Sans comes in seven weights, from Light to Black, each with a matching italic.</p>
+      <p data-de="Wir wollten auch die Zwischenstufen nutzbar machen. Deshalb haben wir die Familie als variable Schrift angelegt. So kannst du jede Strichstärke zwischen 300 und 900 wählen.">We also wanted to give people more flexibility than those seven predefined weights alone could offer. That’s why we built the family as a variable font, allowing you to choose any weight between 300 and 900.</p>
+      <p data-de="Für Web und Desktop gibt es sowohl variable als auch statische Versionen.">Both variable and static versions are available for web and desktop use.</p>
+    </article>
+    <article>
+      <span class="mono" data-de="04 / Der Feinschliff">04 / The refinement</span>
+      <h3 data-de="Ein bisschen detailverliebt">A little obsessed with details</h3>
+      <p data-de="Einen großen Teil der Entwicklungszeit haben wir damit verbracht, einzelne Zeichen zu verfeinern.">A large part of the development process went into refining individual characters.</p>
+      <p data-de="Wir haben Formen, Proportionen, Strichstärken und Abstände in verschiedenen Schnitten und Größen verglichen. Außerdem haben wir die Schrift auf echten Websites getestet, in Buttons, Überschriften und längeren Absätzen.">We compared shapes, proportions, stroke widths and spacing across different weights and sizes. We also tested the font in actual websites, buttons, headings and paragraphs.</p>
+      <p data-de="Manchmal sah ein Buchstabe für sich genommen völlig stimmig aus. Erst neben anderen Zeichen fiel auf, dass etwas nicht passte. Diese Details zu finden und zu korrigieren hat deutlich länger gedauert, als wir anfangs erwartet hatten.">Sometimes a letter looked perfectly fine on its own, but something felt off as soon as it appeared alongside other characters. Finding and correcting those little details took considerably longer than we initially expected.</p>
+    </article>
+  </div>
+  <details id="ai" open>
+    <summary data-de="Welche Rolle spielte KI?">How was AI involved?<span>+</span></summary>
+    <div class="ai-copy">
+      <div>
+        <p data-de="KI spielte bei der Entwicklung von GeoCarbon Sans eine wichtige Rolle.">AI played a significant role in the development of GeoCarbon Sans.</p>
+        <p data-de="Mit ihrer Hilfe haben wir Werkzeuge geschrieben, um Buchstaben zu verändern, ihre Formen zu analysieren und verschiedene Fassungen einzelner Zeichen zu vergleichen. Die KI half uns auch dabei, neue Varianten zu erstellen und zu bewerten. So konnten wir die Schrift Schritt für Schritt verbessern.">We used it to write the tools that allowed us to modify letterforms, analyse their shapes and compare different versions of individual characters. It also helped us generate and evaluate new variations, gradually improving the typeface with each iteration.</p>
+        <p data-de="Während der gesamten Entwicklung haben wir die Ergebnisse selbst geprüft, Stellen mit Verbesserungsbedarf markiert und Rückmeldung zu einzelnen Zeichen gegeben.">Throughout the process, we manually inspected the results, identified areas that needed improvement and provided feedback on individual characters.</p>
+      </div>
+      <div>
+        <p data-de="Schon früh fiel uns auf, dass ein Buchstabe trotz guter Messwerte manchmal nicht richtig aussah. Eine etwas ungleichmäßige Kurve oder eine scharfe Ecke konnte in den Zahlen kaum ins Gewicht fallen und trotzdem sofort ins Auge springen.">One thing we noticed fairly early on was that a good result in our measurements didn’t necessarily mean a letter looked right. A slightly awkward curve or a sharp corner could be almost insignificant numerically, yet immediately noticeable to the human eye.</p>
+        <p data-de="Durch die Kombination aus automatischer Analyse und unserer eigenen Sichtprüfung konnten wir Hunderte von Details verfeinern. Ohne diese Werkzeuge hätten wir dafür deutlich länger gebraucht.">Being able to combine automated analysis with manual inspection allowed us to refine hundreds of individual details that would otherwise have taken considerably more time to work through.</p>
+      </div>
+    </div>
+  </details>
+  <details>
+    <summary data-de="Wie haben wir die Buchstaben verfeinert?">How did we refine the letters?<span>+</span></summary>
+    <p data-de="Wir haben jede Zeichnung mit der Vorlage verglichen. Dafür haben wir die beiden Formen erst nebeneinander und dann übereinandergelegt. So konnten wir genau sehen, wo die Kurven voneinander abwichen.">We compared each drawing with the reference by placing the two outlines side by side and then overlaying them. This made it easier to see exactly where the curves differed.</p>
+    <p data-de="Ein gutes Beispiel ist das kleine d. Die Messwerte lagen bereits nah an der Vorlage, aber am oberen Übergang vom Bauch zum Stamm war eine scharfe Ecke zu sehen. Sie fiel selbst in normaler Lesegröße auf.">The lowercase d is a good example. Its measurements were already close, but there was a sharp corner where the top of the bowl met the stem. It stood out even at normal reading sizes.</p>
+    <p data-de="Mit einem zusätzlichen Kontrollpunkt konnten wir den Übergang abrunden. Wähle oben in der Zeichnung das d aus und aktiviere „Früher Entwurf“, um die beiden Fassungen zu vergleichen.">We added a control point to smooth out the join. You can compare the two drawings by selecting the d in the diagram above and switching on “Early draft”.</p>
+  </details>
+  <details>
+    <summary data-de="Kann ich die Schrift selbst bauen?">Can I build it myself?<span>+</span></summary>
+    <p data-de="Im Gesamtpaket findest du die Python-Skripte und Zeichnungsdaten, mit denen wir die Familie erstellt haben. Du kannst Formen und Abstände selbst anpassen und anschließend die TTF- und WOFF2-Dateien erzeugen.">The full package includes the Python scripts and drawing data we used to build the family. You can adjust the shapes and spacing yourself, then generate the TTF and WOFF2 files.</p>
+    <p><a download href="download/GeoCarbon-Sans-1.000.zip" data-de="Lade das Gesamtpaket herunter">Download the full package</a> <span data-de="und führe diese Befehle mit Python 3.12 im entpackten Ordner aus. Beim ersten Durchlauf lädt das Skript die Quelldateien von">and run these commands with Python 3.12 in the extracted folder. The first build downloads the source files for</span> <a href="https://github.com/google/fonts/tree/e09ebe46ba39be6077deb3fe9a866fce278bb9f8/ofl/rubik">Rubik 2.300</a> <span data-de="von GitHub herunter.">from GitHub.</span></p>
+    <pre><code>python -m pip install fonttools==4.54.0 brotli==1.2.0
+python source/build.py
+python source/check.py</code></pre>
+  </details>
+</section>
+<section class="family block" id="schnitte">
+  <div class="secthead"><div><p class="kicker mono" data-de="Schriftfamilie">The family</p><h2><span data-de="Sieben Gewichte.">Seven weights.</span><br><span data-de="Zwei Stile.">Two styles.</span></h2></div>
+    <div class="segment" id="familyStyle" role="group" aria-label="Font style" data-de-aria-label="Stil der Schnitte"><button aria-pressed="true" data-de="Aufrecht">Upright</button><button aria-pressed="false"><i data-de="Kursiv">Italic</i></button></div>
+  </div>
+  <p class="intro" data-de="Gib unten ein Wort oder einen Satz ein, um alle sieben Strichstärken zu vergleichen. Wechsle zwischen aufrecht und kursiv, um denselben Text in beiden Stilen zu sehen.">Type a word or a sentence below to compare all seven weights. Switch between upright and italic to see how the same text looks in each style.</p>
+  <label class="textline"><svg><use href="#edit"/></svg><input id="line" aria-label="Sample text for all weights" maxlength="75" value="Over seven hills" placeholder="Type your own text" spellcheck="false" data-de-placeholder="Eigenen Text eingeben" data-de-aria-label="Text für alle Schnitte" data-de-value="Über sieben Berge"></label>
+  <div id="waterfall"></div>
+  <div class="reading">
+    <div><h3 data-de="Im Fließtext">In a paragraph</h3>
+      <p data-de="Bearbeite den Beispielabsatz und ändere die Strichstärke, um die Lesbarkeit längerer Texte zu vergleichen.">Edit the sample paragraph and adjust the weight to see how the font reads in longer passages.</p>
+    <p data-de="Mit Tabellenziffern bekommt jede Ziffer die gleiche Breite. An den beiden Uhrzeiten siehst du, wie die Ziffern untereinander stehen.">Turn on tabular figures to give every digit the same width. The two times below show how the numbers line up.</p>
+      <label data-de="Gewicht">Weight <output id="readOut" for="readWeight">420</output><input type="range" id="readWeight" min="300" max="900" value="420"></label>
+      <label class="switch" data-de="Tabellenziffern">Tabular figures<input id="tabular" role="switch" type="checkbox"></label>
+    </div>
+    <div><p contenteditable="plaintext-only" id="paragraph" role="textbox" aria-multiline="true" spellcheck="false" aria-label="Editable sample paragraph" data-de-aria-label="Editierbarer Beispielabsatz" data-de="Irgendwo zwischen der letzten Tankstelle und einem erstaunlich vertrauten Verkehrsschild kommen dir Zweifel. Bist du wirklich in dem Land, das du vermutet hast? Die Berge passen. Die Telefonmasten nicht. Du hast noch 12 Sekunden.">Somewhere between the last petrol station and a surprisingly familiar road sign, you begin to wonder whether you’re actually in the country you thought you were. The mountains look right. The telephone poles don’t. You have 12 seconds left.</p>
+    <div id="digits">11:11:11<br>08:38:00</div></div>
+  </div>
+</section>
+<section class="block charset" id="zeichen">
+  <div class="secthead"><div><p class="kicker mono" data-de="Zeichensatz">Character set</p><h2 data-de="Buchstaben und Symbole">Characters and symbols</h2></div></div>
+  <p class="intro" data-de="Die Familie umfasst 893 Unicode-Zeichen. Durchsuche die Gruppen oder gib ein Zeichen oder einen Unicode-Wert ein. Wähle ein Zeichen aus, um es zu vergrößern und in die Zwischenablage zu kopieren.">The family covers 893 Unicode characters. Browse by group or search for a character or Unicode value. Select a character to enlarge it and copy it to your clipboard.</p>
+  <div class="glyphbar">
+    <select aria-label="Character group" id="filter" data-de-aria-label="Zeichengruppe"><option data-de="Latein">Latin</option><option data-de="Deutsch">German</option><option data-de="Zahlen">Numbers</option><option data-de="Satzzeichen">Punctuation</option><option data-de="Symbole">Symbols</option><option data-de="Kyrillisch">Cyrillic</option><option data-de="Hebräisch">Hebrew</option><option data-de="Arabisch">Arabic</option><option data-de="Alle">All</option></select>
+    <input id="search" type="search" aria-label="Search by character or Unicode" placeholder="Character or U+00DF" data-de-placeholder="Zeichen oder U+00DF" data-de-aria-label="Zeichen oder Unicode suchen">
+    <span class="mono" id="found" aria-live="polite"></span>
+  </div>
+  <div class="explorer">
+    <div class="glyphbig"><div id="giant" dir="auto"></div><span class="mono" id="glyphName"></span><button id="copyglyph"><svg><use href="#copy"/></svg><span data-de="Zeichen kopieren">Copy character</span></button></div>
+    <div class="grid" id="grid" role="group" aria-label="Choose a character" data-de-aria-label="Zeichen auswählen"></div>
+  </div>
+  <p class="note" data-de="Von Rubik übernimmt GeoCarbon Sans die Unterstützung für weitere Schriftsysteme. Bei der Gestaltung und den Tests haben wir uns vor allem auf das lateinische Alphabet konzentriert.">GeoCarbon Sans inherits support for several additional writing systems from Rubik. Our design and testing have primarily focused on the Latin alphabet.</p>
+</section>
+<section class="web block" id="einbinden">
+  <p class="kicker mono" data-de="Webfonts">Web fonts</p><h2 data-de="GeoCarbon Sans im Web">Using GeoCarbon Sans on the web</h2>
+  <p><span data-de="Lade das">Download the</span> <a download href="download/GeoCarbon-Sans-1.000-Web.zip" data-de="Webpaket">web package</a><span data-de=" herunter und entpacke es neben deiner HTML-Datei. Behalte die Ordnerstruktur bei. Du kannst die Schriften auf deinem eigenen Server hosten.">, extract it next to your HTML file and keep the folder structure intact. You can host the fonts on your own server.</span></p>
+  <p data-de="Der Code unten übernimmt Strichstärke, Stil und Laufweite aus der Schriftprobe. Kopiere ihn in den Kopfbereich deiner HTML-Datei und weise deinem Text die CSS-Klasse zu.">The code below uses the weight, style and letter spacing you selected in the type tester. Copy it into the head of your page and apply the class to your text.</p>
+  <div class="snippet"><button id="copycss"><svg><use href="#copy"/></svg><span data-de="Code kopieren">Copy code</span></button><pre><code id="css"></code></pre></div>
+</section>
+<section class="block license" id="lizenz">
+  <div>
+    <p class="kicker mono" data-de="Lizenz">License</p>
+    <h2 data-de="Die Schrift nutzen und weitergeben">Using and sharing the font</h2>
+    <p><span data-de="GeoCarbon Sans ist eine Open-Source-Schrift unter der">GeoCarbon Sans is open-source font software released under the</span> <a href="OFL.txt">SIL Open Font License 1.1</a>.</p>
+    <p data-de="Uns war wichtig, dass du die Schrift in deinen eigenen Projekten einsetzen kannst, etwa in Stream-Overlays, auf Websites, in Spielen oder im Druck. Hier findest du die wichtigsten Lizenzbedingungen.">We wanted people to be able to use the font in their own projects, from stream overlays and websites to games and printed material. Here’s what the license allows.</p>
+  </div>
+  <div class="answers">
+  <details open>
+    <summary data-de="Darf ich sie kommerziell nutzen?">Can I use it commercially?<span>+</span></summary>
+    <p data-de="Ja. Du kannst GeoCarbon Sans für private und kommerzielle Projekte nutzen, ohne Lizenzgebühren zu zahlen.">Yes. You can use GeoCarbon Sans in personal and commercial projects without paying licensing fees or royalties.</p>
+  </details>
+  <details>
+    <summary data-de="Muss ich die Urheber nennen?">Do I need to give credit?<span>+</span></summary>
+    <p data-de="In deinen Entwürfen musst du uns nicht nennen.">You don’t need to credit us in designs created using the font.</p>
+    <p data-de="Wenn du die Schriftdateien selbst weitergibst oder hostest, behalte den mitgelieferten Copyright-Hinweis und den Lizenztext bei.">If you distribute or host the font files themselves, keep the included copyright notice and license with them.</p>
+  </details>
+  <details>
+    <summary data-de="Darf ich sie verändern?">Can I modify it?<span>+</span></summary>
+    <p data-de="Ja. Du kannst die Schrift verändern und deine Version unter derselben Lizenz weitergeben. Beachte dabei gegebenenfalls reservierte Schriftnamen.">Yes. You can change the font and share your version under the same license. Respect any Reserved Font Names specified in the license.</p>
+  </details>
+  <details>
+    <summary data-de="Darf ich sie weitergeben?">Can I redistribute it?<span>+</span></summary>
+    <p data-de="Ja. Du kannst die Dateien weitergeben, mit Software bündeln und selbst hosten. Lege dabei den Copyright-Hinweis und den vollständigen Lizenztext bei.">Yes. You can share the font files, bundle them with software and host them yourself, provided you include the required copyright and license information.</p>
+  </details>
+  <details>
+    <summary data-de="Darf ich sie verkaufen?">Can I sell it?<span>+</span></summary>
+    <p data-de="Du darfst mit GeoCarbon Sans gestaltete Produkte verkaufen und die Schrift mit kommerzieller Software bündeln. Die Schrift und ihre einzelnen Bestandteile dürfen nicht für sich allein verkauft werden.">You may sell products created using GeoCarbon Sans and bundle the font with commercial software. You can’t sell the font or its individual components on their own.</p>
+  </details>
+    <p class="note"><a href="https://openfontlicense.org/open-font-license-official-text/" data-de="Vollständige Lizenz lesen">Read the full license</a> · <a href="https://openfontlicense.org/ofl-faq/" data-de="Häufige Fragen">Frequently asked questions</a></p>
+  </div>
+</section>
+<section class="credits block" id="credits" aria-labelledby="credits-title">
+  <div>
+    <h2 id="credits-title" data-de="Mitwirkende &amp; Dank">Credits &amp; acknowledgements</h2>
+    <p data-de="Wir danken allen, die Rubik gestaltet und entwickelt haben, dafür, dass sie ihre Arbeit unter einer offenen Lizenz zur Verfügung stellen.">We’d like to thank the people who designed and developed Rubik for making their work available under an open license.</p>
+  </div>
+  <div>
+    <p><span data-de="GeoCarbon Sans basiert auf">GeoCarbon Sans is based on</span> <a href="https://github.com/googlefonts/rubik">Rubik</a><span data-de=", einer Open-Source-Schrift unter der">, an open-source typeface released under the</span> <a href="OFL.txt">SIL Open Font License</a>.</p>
+    <p class="note">Copyright 2015 The Rubik Project Authors</p>
+    <p><span data-de="Die Typografie von GeoGuessr, entworfen von">The typography of GeoGuessr, designed by</span> <a href="https://lettersfromsweden.se/">Letters from Sweden</a><span data-de=", diente uns während der gesamten Entwicklung als visuelle Referenz.">, served as a visual reference throughout development.</span></p>
+  </div>
+</section>
+<section id="download" class="block download">
+  <div>
+    <p class="kicker mono">GeoCarbon Sans · 1.0</p>
+    <h2 data-de="GeoCarbon Sans herunterladen">Download GeoCarbon Sans</h2>
+    <p class="intro" data-de="Wähle die Desktop-Schriften, die Webfonts oder das Gesamtpaket mit Quelldateien.">Choose the desktop fonts, the web fonts or the full package with source files.</p>
+  </div>
+  <a class="pill" data-download href="download/GeoCarbon-Sans-1.000.zip" download data-de="Familie herunterladen">Download the family <svg><use href="#down"/></svg></a>
+</section>
+</main>
+<footer><span>GeoCarbon Sans · 1.0</span><a href="OFL.txt">OFL 1.1</a><a href="#oben" data-de="Nach oben ↑">Back to top ↑</a>
+  <p data-de="GeoCarbon Sans ist ein unabhängiges Open-Source-Projekt. Es ist weder mit GeoGuessr noch mit Letters from Sweden verbunden und wird von keinem der beiden Unternehmen offiziell unterstützt.">GeoCarbon Sans is an independent open-source project and is not affiliated with or endorsed by GeoGuessr or Letters from Sweden.</p>
+</footer>
+<dialog id="downloads" aria-labelledby="dlTitle">
+  <form method="dialog"><button class="circle" aria-label="Close" data-de-aria-label="Schließen"><svg><use href="#close"/></svg></button></form>
+  <p class="kicker mono">Version 1.0</p><h2 id="dlTitle">Download</h2>
+  <p data-de="Alle Pakete sind kostenlos und enthalten die Lizenz, die variablen Schriften und 14 feste Schnitte.">All three packages are free. Each includes the license, the variable fonts and 14 static styles.</p>
+  <a class="option" href="download/GeoCarbon-Sans-1.000.zip" download><span data-de="Gesamtpaket">Full package<small data-de="TTF, WOFF2, CSS, Muster und Quellcode">TTF, WOFF2, CSS, specimen and source code</small></span><small data-de="3,6 MB">3.6 MB</small><svg><use href="#down"/></svg></a>
+  <a class="option" href="download/GeoCarbon-Sans-1.000-Desktop.zip" download><span>Desktop<small data-de="TTF für die lokale Installation">TTF files for local installation</small></span><small data-de="1,9 MB">1.9 MB</small><svg><use href="#down"/></svg></a>
+  <a class="option" href="download/GeoCarbon-Sans-1.000-Web.zip" download><span>Web<small data-de="WOFF2 und CSS zum Selbsthosten">WOFF2 and CSS for self-hosting</small></span><small data-de="1,5 MB">1.5 MB</small><svg><use href="#down"/></svg></a>
+  <a href="OFL.txt">SIL Open Font License 1.1</a>
+</dialog>
+<div id="toast" role="status"></div>
+</body>
+</html>

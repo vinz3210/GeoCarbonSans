@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.ttf binary
+*.woff2 binary
+*.zip binary
+*.png binary
+# Preserve the exact bytes covered by the release checksums.
+/GeoCarbon-Sans-1.000/** -text
