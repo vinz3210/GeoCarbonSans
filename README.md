@@ -8,7 +8,7 @@ A variable sans serif for web and desktop. Version 1.000 includes seven weights 
 
 ![GeoCarbon Sans type specimen](GeoCarbon-Sans-1.000/specimen.png)
 
-Open [the interactive specimen](geocarbon-site/index.html) locally to try the fonts in English or German. Keep the site folder intact. [Website instructions](geocarbon-site/README.md) and a [complete site archive](GeoCarbon-Sans-Website.zip) are included.
+Open [the interactive specimen](geocarbon-site/index.html) locally to try the fonts. Keep the site folder intact. [Website instructions](geocarbon-site/README.md) and a [complete site archive](GeoCarbon-Sans-Website.zip) are included.
 
 ## Build and verify
 

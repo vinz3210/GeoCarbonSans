@@ -4,14 +4,7 @@ const $ = id => document.getElementById(id)
 const all = selector => Array.from(document.querySelectorAll(selector))
 const pressed = (el, active) => el.setAttribute('aria-pressed', String(active))
 const names = ['Light', 'Regular', 'Medium', 'SemiBold', 'Bold', 'ExtraBold', 'Black']
-const preference = 'geocarbon.lang'
-let locale = 'en'
-const t = (en, de) => locale === 'de' ? de : en
-const samples = {
-  en: ['GeoCarbon Sans', 'ChatGuessr', 'Across the Alps', 'Route No. 7', '48°12’ N 16°22’ E', 'Where are you?'],
-  de: ['GeoCarbon Sans', 'ChatGuessr', 'Über die Alpen', 'Straße Nr. 7', '48°12’ N 16°22’ E', 'Wo bist du?']
-}
-let customSample = false
+const samples = ['GeoCarbon Sans', 'ChatGuessr', 'Across the Alps', 'Route No. 7', '48°12’ N 16°22’ E', 'Where are you?']
 const tester = $('tester')
 const weight = $('weight')
 const size = $('size')
@@ -58,14 +51,14 @@ function render() {
   const name = w % 100 === 0 ? ' ' + names[(w - 300) / 100] : ''
   $('weightOut').textContent = w + name
   $('sizeOut').textContent = size.value + ' px'
-  $('spaceOut').textContent = em.toLocaleString(locale) + ' em'
+  $('spaceOut').textContent = em.toLocaleString('en') + ' em'
   Object.assign(tester.style, {
     fontStyle: style, fontWeight: w, fontSize: size.value + 'px', letterSpacing: em + 'em'
   })
   $('css').textContent = [
     '<link rel="stylesheet" href="./variable.css">',
     '<style>',
-    t('  .type-sample {', '  .schriftprobe {'),
+    '  .type-sample {',
     '    font-family: ' + fonts + ', sans-serif;',
     '    font-weight: ' + w + ';',
     '    font-style: ' + style + ';',
@@ -77,10 +70,9 @@ function render() {
 }
 
 function chooseSample(n) {
-  customSample = false
-  current = (n + samples[locale].length) % samples[locale].length
-  tester.textContent = samples[locale][current]
-  $('count').textContent = two(current + 1) + ' / ' + two(samples[locale].length)
+  current = (n + samples.length) % samples.length
+  tester.textContent = samples[current]
+  $('count').textContent = two(current + 1) + ' / ' + two(samples.length)
   manualSize = false
   render()
 }
@@ -103,8 +95,7 @@ $('prev').onclick = () => chooseSample(current - 1)
 $('next').onclick = () => chooseSample(current + 1)
 $('write').onclick = () => selectText(tester)
 tester.addEventListener('input', () => {
-  customSample = true
-  $('count').textContent = t('Custom text', 'Eigener Text')
+  $('count').textContent = 'Custom text'
   render()
 })
 tester.addEventListener('blur', () => {
@@ -127,19 +118,12 @@ window.addEventListener('resize', render)
 render()
 
 // Der Pfad und die Griffpunkte stammen aus den jeweiligen statischen Black-Dateien.
-const englishNotes = {
+const notes = {
   d: 'The bowl of the d curves up to meet the stem. That extra arc smooths out a sharp corner at the join.',
   s: 'The narrow turn in the middle of the s sets the rhythm when two appear side by side.',
   W: 'The diagonals of the W meet in sharp points inside the letter. The outer corners at the base are gently rounded.',
   ß: 'The ß needs two distinct spaces inside the letter. The upper curve is tighter than the lower one.',
   '↗': 'The arrowhead and diagonal shaft are drawn within a single em square.'
-}
-const germanNotes = {
-  d: 'Beim d steigt der Bauch in einem eigenen Bogen zum Stamm an. So verschwindet die spitze Kante am Ansatz.',
-  s: 'Beim s entscheidet der schmale Übergang in der Mitte darüber, wie ruhig zwei s nebeneinander aussehen.',
-  W: 'Beim W laufen die Diagonalen innen spitz zusammen. Die äußeren Füße sind weich gerundet.',
-  ß: 'Das ß braucht zwei klare Innenräume. Der obere Bogen fällt enger aus als der untere.',
-  '↗': 'Die Pfeilspitze und der diagonale Schaft sind im selben Geviert gezeichnet.'
 }
 let letter = 'd'
 let points = true
@@ -148,7 +132,7 @@ function draw() {
   const choices = window.kurven[letter]
   $('old').disabled = !choices.draft
   if ($('old').disabled) older = false
-  const version = older ? t('Early draft', 'Früher Entwurf') : '1.0'
+  const version = older ? 'Early draft' : '1.0'
   const shape = older ? choices.draft : choices.release
   const [left, bottom, right, top] = shape.bounds
   const x = (left + right) / 2
@@ -167,17 +151,16 @@ function draw() {
   view.innerHTML = '<g transform="scale(1 -1)">' + guides +
     '<path d="' + shape.path + '" fill="#13150f"/>' +
     (points ? controls + dots(shape.off, '#faf9f3') + dots(shape.on, '#d4fc4b') : '') + '</g>'
-  view.setAttribute('aria-label', t('Character ', 'Zeichen ') + letter + ' · ' + version)
+  view.setAttribute('aria-label', 'Character ' + letter + ' · ' + version)
   $('curveCode').textContent = unicode(letter.codePointAt(0)) + '  /  ' + version
   $('detail').textContent = older
-    ? t('Select “Early draft” again to return to version 1.0.',
-        'Wähle „Früher Entwurf“ erneut, um zu Version 1.0 zurückzukehren.')
-    : t(englishNotes, germanNotes)[letter]
+    ? 'Select “Early draft” again to return to version 1.0.'
+    : notes[letter]
   pressed($('points'), points)
   pressed($('old'), older)
   all('#letters button').forEach(b => pressed(b, b.textContent === letter))
 }
-for (const ch of Object.keys(englishNotes)) {
+for (const ch of Object.keys(notes)) {
   const btn = document.createElement('button')
   btn.textContent = ch
   btn.onclick = () => { letter = ch; draw() }
@@ -218,16 +201,14 @@ $('tabular').onchange = () => {
   $('digits').parentElement.style.fontVariantNumeric = $('tabular').checked ? 'tabular-nums' : 'proportional-nums'
 }
 const paragraph = $('paragraph')
-const paragraphEN = paragraph.textContent
-const paragraphDefault = () => t(paragraphEN, paragraph.dataset.de)
+const paragraphDefault = paragraph.textContent
 paragraph.onblur = () => {
-  if (!paragraph.innerText.trim()) paragraph.textContent = paragraphDefault()
+  if (!paragraph.innerText.trim()) paragraph.textContent = paragraphDefault
 }
 
 const glyphs = window.zeichensatz
 const filters = [
   (n, name) => name.startsWith('LATIN '),
-  n => 'ÄÖÜäöüßẞ„“”‚‘’–—…€'.includes(String.fromCodePoint(n)),
   (n, name, category) => category[0] === 'N',
   (n, name, category) => category[0] === 'P',
   (n, name, category) => category[0] === 'S',
@@ -258,11 +239,11 @@ function grid() {
   })
   const container = $('grid')
   container.replaceChildren()
-  $('found').textContent = result.length + t(result.length === 1 ? ' character' : ' characters', ' Zeichen')
+  $('found').textContent = result.length + (result.length === 1 ? ' character' : ' characters')
   $('copyglyph').disabled = !result.length
   if (!result.length) {
     $('giant').textContent = ''
-    $('glyphName').textContent = t('No matches', 'Kein Treffer')
+    $('glyphName').textContent = 'No matches'
     return
   }
   const currentGlyph = result.find(g => g[0] === selectedChar.codePointAt(0)) || result[0]
@@ -292,9 +273,9 @@ async function copyText(text) {
     area.select()
     const ok = document.execCommand('copy')
     area.remove()
-    if (!ok) return notify(t('Please copy manually', 'Bitte manuell kopieren'))
+    if (!ok) return notify('Please copy manually')
   }
-  notify(t('Copied', 'Kopiert'))
+  notify('Copied')
 }
 $('copycss').onclick = () => copyText($('css').textContent)
 $('copyglyph').onclick = () => copyText(selectedChar)
@@ -312,57 +293,8 @@ $('downloads').onclick = e => {
 function menu(open) {
   $('nav').classList.toggle('open', open)
   $('menubtn').setAttribute('aria-expanded', open)
-  $('menubtn').setAttribute('aria-label', open ? t('Close menu', 'Menü schließen') : t('Open menu', 'Menü öffnen'))
+  $('menubtn').setAttribute('aria-label', open ? 'Close menu' : 'Open menu')
 }
 $('menubtn').onclick = () => menu(!$('nav').classList.contains('open'))
 document.addEventListener('click', e => { if (!e.target.closest('#menubtn')) menu(false) })
 document.addEventListener('keydown', e => { if (e.key === 'Escape') menu(false) })
-
-// Keep the original text nodes so controls, inline links and open panels survive a switch.
-const labels = all('[data-de]:not(#paragraph)').map(element => {
-  const node = element.firstChild
-  const en = node.data
-  const de = en.replace(en.trim(), element.dataset.de)
-  return () => { node.data = t(en, de) }
-})
-for (const name of ['aria-label', 'title', 'placeholder', 'content', 'value', 'data-empty']) {
-  const attr = 'data-de-' + name.replace(/^data-/, '')
-  for (const element of all('[' + attr + ']')) {
-    const en = element.getAttribute(name)
-    const de = element.getAttribute(attr)
-    labels.push(() => element.setAttribute(name, t(en, de)))
-  }
-}
-
-function setLanguage(next) {
-  if (next === locale) return
-  const defaultLine = line.value === line.defaultValue
-  const defaultParagraph = paragraph.textContent === paragraphDefault()
-  locale = next
-  document.documentElement.lang = locale
-  labels.forEach(update => update())
-  all('[data-locale]').forEach(button => pressed(button, button.dataset.locale === locale))
-  if (defaultLine) line.value = line.defaultValue
-  if (defaultParagraph) paragraph.textContent = paragraphDefault()
-  if (customSample) $('count').textContent = t('Custom text', 'Eigener Text')
-  else tester.textContent = samples[locale][current]
-  $('toast').textContent = ''
-  render()
-  draw()
-  waterfall()
-  const scroll = $('grid').scrollTop
-  grid()
-  $('grid').scrollTop = scroll
-}
-
-for (const button of all('[data-locale]')) {
-  button.onclick = () => {
-    setLanguage(button.dataset.locale)
-    try { localStorage.setItem(preference, locale) } catch { /* Storage is optional. */ }
-  }
-}
-function initialLanguage() {
-  try { return localStorage.getItem(preference) === 'de' ? 'de' : 'en' }
-  catch { return 'en' }
-}
-setLanguage(initialLanguage())
