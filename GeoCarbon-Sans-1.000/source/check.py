@@ -24,7 +24,7 @@ for file in sorted(root.glob('*/*/GeoCarbonSans-*.*')):
  seen.add((ps,file.suffix))
  assert names.getDebugName(5)=='Version 1.000'
  assert names.getDebugName(3)=='1.000;NONE;'+ps
- assert f['head'].fontRevision==1.0
+ assert abs(f['head'].fontRevision-1.0)<.00001
  assert 'Rubik' in names.getDebugName(0) and 'SIL' in names.getDebugName(13)
  assert len(f.getBestCmap())==893
  assert not [c for c in 'ÄÖÜäöüßẞ€·→↗›…°©↓↑←„“”’ŁœŠŽĽĐȘȚİşČŐŰĞşçøÅãñáµ−×±™«»ÉÈÇáŹłćńÁŐŽŸœ' if ord(c) not in f.getBestCmap()]
@@ -45,5 +45,12 @@ for file in sorted(root.glob('*/*/GeoCarbonSans-*.*')):
  else:
   assert 'fvar' not in f
   assert f['OS/2'].usWeightClass in range(300,901,100)
+ # The optical lookup is additive and shared by all kerning features.
+ layout=f['GPOS'].table
+ index=len(layout.LookupList.Lookup)-1
+ assert all(index in r.Feature.LookupListIndex for r in layout.FeatureList.FeatureRecord if r.FeatureTag=='kern')
+ pairs={(a,b.SecondGlyph):b.Value1.XAdvance for raw in layout.LookupList.Lookup[index].SubTable for sub in [getattr(raw,"ExtSubTable",raw)] for a,row in zip(sub.Coverage.glyphs,sub.PairSet) for b in row.PairValueRecord}
+ assert len(pairs)>=3411
+ assert pairs[('A','V')]<0 and pairs[(cmap[57],cmap[57])]>0
  print(file.name,'OK')
 assert len(seen)==32

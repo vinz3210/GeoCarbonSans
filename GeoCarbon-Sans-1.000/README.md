@@ -18,6 +18,8 @@ Die zusätzlichen Zeichnungen sind in **source/optical.py** enthalten. **source/
 
 **source/polish.py** und **source/polish.json** bilden den letzten Schritt im Build. Die Parameter beziehen sich auf die Koordinaten der eigenen Zeichnungen vor Einfügen der neuen Rundungen. Die Kurven werden in allen Gewichten und Stilen mit gleicher Punktfolge aufgebaut. Die Reihenfolge der Werte folgt dem oben beschriebenen Schema von **refinements.json**. Fehlende Werte lassen die entsprechenden Koordinaten unverändert. **ALIGNMENT** verschiebt im 700er Master nach der Rundung einzelne Punktgruppen um bis zu zwei Einheiten. Die Verschiebungen fließen in die Interpolation zu den benachbarten Gewichten ein.
 
+**source/kerning.py** erweitert das vorhandene OpenType-Kerning um optische Korrekturen für 3.411 Zeichenpaare. **source/kerning.json** enthält pro Paar 14 Werte in Tausendstel Geviert, zuerst aufrecht von 300 bis 900, dann kursiv in derselben Reihenfolge. Positive Werte vergrößern den Abstand. Die Korrekturen werden zwischen den Gewichten interpoliert und gelten auch für die alternativen Euro- und Yen-Zeichen.
+
 ## Desktop
 
 - **variable/ttf/** enthält GeoCarbon Sans VF für Programme mit variablen Schriften. Beide Dateien installieren. Die Gewichtsachse wght reicht durchgehend von 300 bis 900, Standard 400. Aufrecht und kursiv sind getrennte Dateien.

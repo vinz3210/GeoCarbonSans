@@ -958,7 +958,10 @@ def master(base,weight,it):
     if it:
         f['post'].italicAngle=-ANGLE
         f['hhea'].caretSlopeRun=round(SLANT*1000)
-    return revise(f,weight,it)
+    f=revise(f,weight,it)
+    from kerning import add_pairs
+    add_pairs(f,weight,it)
+    return f
 
 def metadata(f,it,w=None):
     var=w is None
