@@ -2,7 +2,7 @@
 
 Open index.html in a modern browser. English is the default, regardless of browser language. Use EN / DE in the header to change languages. The site remembers your choice in local storage when available. Text you enter stays in your browser.
 
-The site works offline. Links to Rubik, Letters from Sweden and SIL open external sites. To host it, copy the folder contents to a web directory, preserving relative paths. No build, PHP server or ChatGuessr backend is required.
+The site works offline. Links to GitHub, Rubik, Letters from Sweden and SIL open external sites. To host it, copy the folder contents to a web directory, preserving relative paths. No build, PHP server or ChatGuessr backend is required.
 
 - index.html contains the English text and German translations in data-de attributes.
 - site.js handles the language switch, interactive samples and CSS snippet.
@@ -18,7 +18,7 @@ GeoCarbon Sans is based on Rubik 2.300. Copyright 2015 The Rubik Project Authors
 
 Die Seite öffnet sich standardmäßig auf Englisch. Über EN / DE im Kopfbereich lässt sich die Sprache wechseln. Wenn möglich, speichert der Browser diese Wahl lokal.
 
-Zum Ansehen index.html in einem aktuellen Browser öffnen. Die Seite läuft ohne Build, externe Schriften oder Konten. Die Links zu den Rubik-Quellen, zu Letters from Sweden und zu SIL öffnen externe Seiten. Eingaben in den Schriftproben bleiben im Browser.
+Zum Ansehen index.html in einem aktuellen Browser öffnen. Die Seite läuft ohne Build, externe Schriften oder Konten. Die Links zu GitHub, zu den Rubik-Quellen, zu Letters from Sweden und zu SIL öffnen externe Seiten. Eingaben in den Schriftproben bleiben im Browser.
 
 Für einen Webserver den Inhalt dieses Ordners mit unveränderter Struktur in ein eigenes Verzeichnis legen. Als Startdatei dient index.html. Alle internen Pfade sind relativ. Die Website benötigt keine PHP-Laufzeit und greift nicht auf das ChatGuessr-Backend zu.
 

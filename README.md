@@ -2,7 +2,7 @@
 
 A variable sans serif for web and desktop. Version 1.000 includes seven weights from Light to Black, matching italics and two variable fonts with a continuous weight range from 300 to 900.
 
-[Font package](GeoCarbon-Sans-1.000.zip) · [Desktop](geocarbon-site/download/GeoCarbon-Sans-1.000-Desktop.zip) · [Web](geocarbon-site/download/GeoCarbon-Sans-1.000-Web.zip)
+[geocarbon.vinz3210.gg](https://geocarbon.vinz3210.gg/) · [Font package](GeoCarbon-Sans-1.000.zip) · [Desktop](geocarbon-site/download/GeoCarbon-Sans-1.000-Desktop.zip) · [Web](geocarbon-site/download/GeoCarbon-Sans-1.000-Web.zip)
 
 ## Preview
 
